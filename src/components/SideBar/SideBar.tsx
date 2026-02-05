@@ -1,4 +1,4 @@
-import { 
+import {
   Box,
   Typography,
   List,
@@ -16,27 +16,27 @@ export default function SideBar() {
   return (
     <Box
       sx={{
-      width: 260,
-      p: 2,
-      height: "100vh",
-      borderRight: "1px",
-      backgroundColor: "background.paper", 
-      display: "flex",
-      flexDirection: "column",
-    }}>
+        width: 260,
+        p: 2,
+        height: "100vh",
+        borderRight: "1px",
+        backgroundColor: "background.paper",
+        display: "flex",
+        flexDirection: "column",
+      }}>
       <Box sx={{
         display: "flex",
         alignItems: "center",
         gap: 1.2,
         mb: 4,
-     }}>
-      <SideBarLogo />
-      <Typography variant="h6" fontWeight={700} noWrap>
-       HomeStock
-      </Typography>
-     </Box>
+      }}>
+        <SideBarLogo />
+        <Typography variant="h6" fontWeight={700} noWrap>
+          HomeStock
+        </Typography>
+      </Box>
       <List sx={{ flexGrow: 1 }}>
-        <ListItemButton 
+        <ListItemButton
           selected
           sx={{
             borderRadius: 2,
@@ -49,30 +49,30 @@ export default function SideBar() {
               },
             },
           }}
-          >
-          <ListItemIcon 
-          sx={{
-          minWidth: 36,
-          }}>
+        >
+          <ListItemIcon
+            sx={{
+              minWidth: 36,
+            }}>
             <DashboardIcon />
           </ListItemIcon>
-          <ListItemText 
+          <ListItemText
             primary="Dashboard"
-            slotProps={{
+            primaryTypographyProps={{
               noWrap: true,
               fontSize: 15,
             }} />
         </ListItemButton>
         <ListItemButton>
-          <ListItemIcon 
-          sx={{
-          minWidth: 36, 
-          }}>
+          <ListItemIcon
+            sx={{
+              minWidth: 36,
+            }}>
             <ShoppingCartIcon />
           </ListItemIcon>
-          <ListItemText 
-           primary="Shopping List" 
-           slotProps={{
+          <ListItemText
+            primary="Shopping List"
+            primaryTypographyProps={{
               noWrap: true,
               fontSize: 15,
             }} />
@@ -85,7 +85,7 @@ export default function SideBar() {
           borderRadius: 2,
           py: 1.2,
           textTransform: "none",
-          fontWeight: 600,         
+          fontWeight: 600,
         }}
       >
         Add Item

@@ -6,11 +6,17 @@ import {
   Chip
 } from '@mui/material';
 
-export default function InventoryCard({ item }) {
+import { InventoryItem } from '../types';
+
+interface InventoryCardProps {
+  item: InventoryItem;
+}
+
+export default function InventoryCard({ item }: InventoryCardProps) {
   const isLowStock = item.quantity < item.targetQuantity;
 
   return (
-      <Card 
+    <Card
       sx={{
         borderRadius: 3,
         height: '100%',
@@ -18,7 +24,7 @@ export default function InventoryCard({ item }) {
         display: "flex",
         flexDirection: "column",
       }}>
-       <Box
+      <Box
         sx={{
           height: 160,
           backgroundColor: "grey.100",
@@ -26,32 +32,32 @@ export default function InventoryCard({ item }) {
           borderTopRightRadius: 12,
           position: "relative",
         }}>
-         {isLowStock ? (
-        <Chip
-          label="Low Stock"
-          color="error"
-          size="small"
-          sx={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-          }}
-        />
-      ) : (
-        <Chip
-          label="In Stock"
-          color="success"
-          size="small"
-          sx={{
-            position: "absolute",
-            top: 12,
-            right: 12,
-          }}
-        />
-      )}
-        
+        {isLowStock ? (
+          <Chip
+            label="Low Stock"
+            color="error"
+            size="small"
+            sx={{
+              position: "absolute",
+              top: 12,
+              right: 12,
+            }}
+          />
+        ) : (
+          <Chip
+            label="In Stock"
+            color="success"
+            size="small"
+            sx={{
+              position: "absolute",
+              top: 12,
+              right: 12,
+            }}
+          />
+        )}
+
       </Box>
-       <CardContent sx={{ minWidth: 0 }}>
+      <CardContent sx={{ minWidth: 0 }}>
         <Typography noWrap fontWeight={600}>
           {item.name}
         </Typography>
@@ -80,5 +86,5 @@ export default function InventoryCard({ item }) {
         </Box>
       </CardContent>
     </Card>
-    );
+  );
 }
