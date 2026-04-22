@@ -63,3 +63,36 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 } */
+
+.micro-shadow {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.card-hover {
+    transition: all 0.2s ease;
+}
+.card-hover:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+    border-color: #1fad4e !important;
+}
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.progress-glow {
+    box-shadow: 0 0 15px rgba(31, 173, 78, 0.3);
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}

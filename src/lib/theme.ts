@@ -3,38 +3,62 @@ import { createTheme } from "@mui/material/styles";
 const theme = createTheme({
   palette: {
     primary: {
-      main: "#22C55E",
-      light: "#E8F9F0",
+      main: "#1fad4e",
+      light: "#1fad4e1a", // Example light variant
       contrastText: "#FFFFFF",
     },
-    warning: {
-      main: "#F59E0B",
-    },
-    error: {
-      main: "#EF4444",
-    },
     background: {
-      default: "#F7F9F5",
+      default: "#f6f8f6",
       paper: "#FFFFFF",
     },
     text: {
-      primary: "#111827",
-      secondary: "#6B7280",
+      primary: "#0f172a", // slate-900
+      secondary: "#64748b", // slate-500
+    },
+    success: {
+      main: "#1fad4e",
+    },
+    warning: {
+      main: "#f59e0b",
+    },
+    error: {
+      main: "#e11d48",
+    },
+    info: {
+      main: "#3b82f6",
     },
   },
   shape: {
-    borderRadius: 16,
+    borderRadius: 4, // 1 is 4px. Use borderRadius: 3 for 12px (xl in tailwind)
   },
   typography: {
-    fontFamily: "'Inter','Roboto','Helvetica','Arial','sans-serif'",
+    fontFamily: "'Lexend', 'sans-serif'",
+    fontSize: 13, // Reduced base font size to make overall text smaller
+    h2: {
+      fontWeight: 700,
+    },
+    h3: {
+      fontWeight: 600,
+    },
     h5: {
       fontWeight: 700,
     },
     h6: {
       fontWeight: 600,
     },
+    body1: {
+      fontWeight: 400,
+    },
     body2: {
-      color: "#6B7280",
+      color: "#64748b",
+      fontWeight: 500,
+    },
+    subtitle2: {
+      fontWeight: 600,
+    },
+    button: {
+      textTransform: "none",
+      fontWeight: 600,
     },
   },
 });

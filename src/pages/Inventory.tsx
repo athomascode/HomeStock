@@ -1,16 +1,19 @@
-import { Box, Typography } from '@mui/material';
-import InventoryGrid from '../features/inventory/components/InventoryGrid';
-import { useState } from 'react';
+import { Box } from '@mui/material';
+import InventoryHeader from '../features/inventory/components/InventoryHeader';
+import InventoryStats from '../features/inventory/components/InventoryStats';
+import InventoryControls from '../features/inventory/components/InventoryControls';
+import InventoryGrid from '../features/inventory/components/InventoryGrid/InventoryGrid';
+import InventoryPagination from '../features/inventory/components/InventoryPagination';
 import { mockInventory } from '../services/mockInventory';
 
 export default function Inventory() {
-  const [items] = useState(mockInventory);
   return (
-    <Box sx={{ width: "100%", maxWidth: 1200 }}>
-      <Typography variant="h5" fontWeight={600} mb={3} py={2}>
-        My Inventory
-      </Typography>
-      <InventoryGrid items={items} />
+    <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+      <InventoryHeader />
+      <InventoryStats />
+      <InventoryControls />
+      <InventoryGrid items={mockInventory} />
+      <InventoryPagination />
     </Box>
   );
 }
