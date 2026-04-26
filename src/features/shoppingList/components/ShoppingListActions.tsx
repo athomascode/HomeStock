@@ -1,12 +1,40 @@
-import { Box, Button, Divider } from '@mui/material';
+import { Box, Button, Divider, Snackbar, Alert } from '@mui/material';
 import DoneAllIcon from '@mui/icons-material/DoneAll';
+import { useState } from 'react';
 
-export default function ShoppingListActions() {
+interface ShoppingListActionsProps {
+  onClear: () => Promise<void>;
+}
+
+export default function ShoppingListActions({ onClear }: ShoppingListActionsProps) {
+  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState<{open: boolean, msg: string, severity: 'success' | 'error'}>({ open: false, msg: '', severity: 'success' });
+
+  const handleClear = async () => {
+    setLoading(true);
+    try {
+      await onClear();
+      setToast({ open: true, msg: 'Shopping list cleared successfully!', severity: 'success' });
+    } catch (err: any) {
+      setToast({ open: true, msg: err.response?.data?.error?.message || 'Failed to clear shopping list', severity: 'error' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
+      <Snackbar open={toast.open} autoHideDuration={6000} onClose={() => setToast(prev => ({ ...prev, open: false }))} anchorOrigin={{ vertical: 'top', horizontal: 'center' }}>
+        <Alert onClose={() => setToast(prev => ({ ...prev, open: false }))} severity={toast.severity} sx={{ width: '100%' }}>
+          {toast.msg}
+        </Alert>
+      </Snackbar>
+
       <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 3 }}>
          <Button
           startIcon={<DoneAllIcon />}
+          onClick={handleClear}
+          disabled={loading}
           sx={{
             px: 2,
             py: 1,

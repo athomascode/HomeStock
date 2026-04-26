@@ -17,7 +17,7 @@ export default function InventoryHeader() {
           startIcon={<AddCircleIcon />}
           sx={{ width: { xs: '100%', md: 'auto' } }}
       >
-          Add Item
+          New Item
       </PrimaryButton>
     </FlexBetween>
   );
